@@ -1,0 +1,54 @@
+name: Generate daily schedule
+on:
+  schedule:
+    - cron: '*/5 17-19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-schedule
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, hashlib, time
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo('Europe/Kyiv'))
+          tomorrow = now.date() + timedelta(days=1)
+          path = Path('schedules') / tomorrow.strftime('%Y/%m/%d.txt')
+          offset = int.from_bytes(hashlib.sha256(('trancity-' + tomorrow.isoformat()).encode()).digest()[:8], 'big') % 120
+          minute = now.hour * 60 + now.minute
+          manual = os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch'
+          target = now.replace(hour=20, minute=0, second=0, microsecond=0) + timedelta(minutes=offset)
+          run = not path.exists() and (manual or (1200 <= minute < 1320 and minute >= 1200 + (offset // 5) * 5))
+          if run and not manual:
+              time.sleep(max(0, (target - now).total_seconds()))
+          print(f'Planned Kyiv time: {20 + offset // 60:02d}:{offset % 60:02d}; run: {run}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'run={str(run).lower()}\n')
+              f.write(f'date={tomorrow.isoformat()}\n')
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.gate.outputs.run == 'true'
+        run: pip install -r generator/requirements.txt
+      - if: steps.gate.outputs.run == 'true'
+        run: python generator/generate.py --date '${{ steps.gate.outputs.date }}'
+      - if: steps.gate.outputs.run == 'true'
+        run: |
+          git add schedules/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Generate daily schedule'
+          git push
