@@ -1,0 +1,37 @@
+{
+  "timezone": "Europe/Kyiv",
+  "generationLocalTime": "20:00",
+  "historyDays": 30,
+  "restWeights": [
+    {
+      "minConsecutiveWorkingDays": 0,
+      "weight": 1
+    },
+    {
+      "minConsecutiveWorkingDays": 5,
+      "weight": 2
+    },
+    {
+      "minConsecutiveWorkingDays": 8,
+      "weight": 4
+    },
+    {
+      "minConsecutiveWorkingDays": 11,
+      "weight": 8
+    }
+  ],
+  "bkmReserve": {
+    "weekday": {
+      "min": 1,
+      "preferred": 1,
+      "max": 2
+    },
+    "weekend": {
+      "min": 3,
+      "preferred": 3,
+      "max": 4
+    }
+  },
+  "preservePreviousSlot": true,
+  "overwriteExistingSchedule": false
+}

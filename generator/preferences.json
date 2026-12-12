@@ -1,0 +1,45 @@
+{
+  "#62": {
+    "forbiddenRoutes": [
+      "6",
+      "7",
+      "8",
+      "21"
+    ]
+  },
+  "#65": {
+    "forbiddenRoutes": [
+      "6",
+      "7",
+      "8",
+      "21"
+    ]
+  },
+  "#66": {
+    "forbiddenRoutes": [
+      "6",
+      "7",
+      "8",
+      "21"
+    ]
+  },
+  "#89": {
+    "peakPreference": 95,
+    "weekendAvoidance": 90,
+    "routePreferences": {
+      "7А": 43,
+      "10": 43,
+      "6": 7
+    },
+    "weekendRoutePreferences": {
+      "7": 90
+    }
+  },
+  "#68": {
+    "routePreferences": {
+      "2": 20,
+      "3": 20,
+      "5А": 20
+    }
+  }
+}

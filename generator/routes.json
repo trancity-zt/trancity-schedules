@@ -1,0 +1,105 @@
+{
+  "weekday": {
+    "1": {
+      "slots": 4,
+      "peakSlots": []
+    },
+    "2": {
+      "slots": 6,
+      "peakSlots": []
+    },
+    "3": {
+      "slots": 6,
+      "peakSlots": []
+    },
+    "4": {
+      "slots": 6,
+      "peakSlots": []
+    },
+    "4А": {
+      "slots": 4,
+      "peakSlots": []
+    },
+    "5": {
+      "slots": 4,
+      "peakSlots": []
+    },
+    "5А": {
+      "slots": 5,
+      "peakSlots": []
+    },
+    "6": {
+      "slots": 3,
+      "peakSlots": []
+    },
+    "7А": {
+      "slots": 5,
+      "peakSlots": [
+        1,
+        3,
+        5
+      ]
+    },
+    "8": {
+      "slots": 3,
+      "peakSlots": []
+    },
+    "10": {
+      "slots": 5,
+      "peakSlots": []
+    },
+    "15": {
+      "slots": 4,
+      "peakSlots": []
+    },
+    "15А": {
+      "slots": 4,
+      "peakSlots": []
+    },
+    "21": {
+      "slots": 1,
+      "peakSlots": []
+    }
+  },
+  "weekend": {
+    "1": {
+      "slots": 4
+    },
+    "2": {
+      "slots": 6
+    },
+    "3": {
+      "slots": 6
+    },
+    "4": {
+      "slots": 6
+    },
+    "4А": {
+      "slots": 4
+    },
+    "5": {
+      "slots": 4
+    },
+    "5А": {
+      "slots": 5
+    },
+    "7": {
+      "slots": 3
+    },
+    "8": {
+      "slots": 3
+    },
+    "10А": {
+      "slots": 2
+    },
+    "15": {
+      "slots": 4
+    },
+    "15А": {
+      "slots": 4
+    },
+    "21": {
+      "slots": 1
+    }
+  }
+}
