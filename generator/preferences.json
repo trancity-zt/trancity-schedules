@@ -22,10 +22,23 @@
   "#68": {
     "routePreferences": {"2": 20, "3": 20, "5А": 20, "7А": 10, "8": 10}
   },
+  "#80": {
+    "peakPreference": 95,
+    "routePreferences": {"15А": 50, "15": 15, "4А": 15, "4": 15},
+    "weekendRoutePreferences": {"1": 50, "4": 25}
+  },
+  "#81": {
+    "routePreferences": {"8": 20, "5А": 15, "2": 15, "3": 15, "7А": 15, "10": 15},
+    "weekendRoutePreferences": {"8": 20, "5А": 15, "2": 15, "3": 15, "7": 15, "10А": 15}
+  },
   "#89": {
     "peakPreference": 95,
     "routePreferences": {"10": 38, "7А": 37, "6": 20},
     "weekendRoutePreferences": {"7": 80}
+  },
+  "#110": {
+    "peakPreference": 95,
+    "routePreferences": {"4": 60, "4А": 15, "6": 15}
   },
   "#254": {
     "routePreferences": {"7А": 60, "2": 10, "3": 10, "8": 10, "5А": 5},
