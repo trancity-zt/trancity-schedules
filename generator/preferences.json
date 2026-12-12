@@ -1,45 +1,25 @@
 {
+  "#32": {
+    "peakPreference": 95,
+    "weekendAvoidance": 90,
+    "routePreferences": {"7А": 35, "10": 30, "8": 20, "2": 5, "3": 5, "5А": 2},
+    "weekendRoutePreferences": {"2": 30, "3": 30, "5А": 20}
+  },
   "#62": {
-    "forbiddenRoutes": [
-      "6",
-      "7",
-      "8",
-      "21"
-    ]
+    "forbiddenRoutes": ["6", "7", "8", "21"]
   },
   "#65": {
-    "forbiddenRoutes": [
-      "6",
-      "7",
-      "8",
-      "21"
-    ]
+    "forbiddenRoutes": ["6", "7", "8", "21"]
   },
   "#66": {
-    "forbiddenRoutes": [
-      "6",
-      "7",
-      "8",
-      "21"
-    ]
+    "forbiddenRoutes": ["6", "7", "8", "21"]
+  },
+  "#68": {
+    "routePreferences": {"2": 20, "3": 20, "5А": 20}
   },
   "#89": {
     "peakPreference": 95,
-    "weekendAvoidance": 90,
-    "routePreferences": {
-      "7А": 43,
-      "10": 43,
-      "6": 7
-    },
-    "weekendRoutePreferences": {
-      "7": 90
-    }
-  },
-  "#68": {
-    "routePreferences": {
-      "2": 20,
-      "3": 20,
-      "5А": 20
-    }
+    "routePreferences": {"7А": 43, "10": 43, "6": 7},
+    "weekendRoutePreferences": {"7": 80}
   }
 }
