@@ -17,7 +17,9 @@
   },
   "#62": {    
     "peakPreference": 95,
+    "weekendAvoidance": 60,
     "routePreferences": {"10": 90, "2": 2, "3": 2, "5А": 4},
+    "weekendRoutePreferences": {"10А": 40, "5А": 40, "2": 2, "3": 2},
     "forbiddenRoutes": ["6", "7", "8", "21"]
   },
   "#65": {
@@ -35,7 +37,7 @@
   "#80": {
     "peakPreference": 95,
     "routePreferences": {"15А": 50, "15": 15, "4А": 15, "4": 15},
-    "weekendRoutePreferences": {"1": 50, "4": 25}
+    "weekendRoutePreferences": {"1": 50, "4": 25, "5": 15}
   },
   "#81": {
     "routePreferences": {"8": 20, "5А": 15, "2": 15, "3": 15, "7А": 15, "10": 15},
