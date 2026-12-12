@@ -18,7 +18,7 @@
     },
     "4А": {
       "slots": 4,
-      "peakSlots": []
+      "peakSlots": [4]
     },
     "5": {
       "slots": 4,
