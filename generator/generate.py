@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+from order_rules import parse_orders
 
 ROOT = Path(__file__).resolve().parents[1]
 BKM = {f'#{i:03d}' for i in range(1, 26)}
@@ -62,7 +63,7 @@ def route_probs(routes, pref, weekend):
     return {r: w / total if total else 1 / len(allowed) for r, w in weights.items()}
 
 
-def generate(root, day, rng, overrides=None):
+def generate(root, day, rng, overrides=None, orders=None):
     fleet = load(root, 'vehicles.json')['vehicles']
     prefs = load(root, 'generator/preferences.json')
     settings = load(root, 'generator/settings.json')
@@ -80,6 +81,8 @@ def generate(root, day, rng, overrides=None):
     weekend = day.weekday() >= 5
     kind = 'weekend' if weekend else 'weekday'
     routes = all_routes[kind]
+    requested = parse_orders(orders or [], fleet, routes, prefs)
+    exact = {(r, i): v for v, (r, i) in requested.items() if i is not None}
     slots = []
     for r, cfg in routes.items():
         n = cfg['slots']
@@ -104,10 +107,17 @@ def generate(root, day, rng, overrides=None):
         route_scores = {r: math.log(max(w, 1e-9)) + noise() for r, w in probs.items()}
         want_peak = not weekend and rng.random() < p.get('peakPreference', 0)/100
         for k, (r, i, peak) in enumerate(slots):
+            req = requested.get(v)
+            if (req and (r != req[0] or (req[1] is not None and i != req[1]))) or exact.get((r, i), v) != v:
+                continue
             if r not in probs:
                 continue
             score = route_scores[r] + rng.random()*0.02
-            if want_peak and peak:
+            if v in requested and requested[v][1] is None:
+                # For explicit route-only orders, choose the driver's preferred type of graph.
+                if not weekend:
+                    score += 200 * (p.get('peakPreference', 0)/100 - 0.5) * (1 if peak else -1)
+            elif want_peak and peak:
                 score += 100
             if settings.get('preservePreviousSlot') and prev.get(v) == (r,i):
                 score += 0.1
@@ -134,6 +144,8 @@ def generate(root, day, rng, overrides=None):
         scores = np.full((len(vehicles),len(vehicles)), -np.inf)
         scores[:,:len(slots)] = base
         for j,v in enumerate(vehicles):
+            if v in requested:
+                continue
             start = len(slots) + (0 if v in BKM else b)
             end = len(slots) + (b if v in BKM else reserve)
             scores[j,start:end] = rest[j]
@@ -145,6 +157,9 @@ def generate(root, day, rng, overrides=None):
         output = {r: [] for r in routes}
         for k,(r,i,_) in enumerate(slots): output[r].append(assigned[k])
         validate(output, routes, fleet, prefs)
+        for v,(r,i) in requested.items():
+            if v not in output[r] or (i is not None and output[r][i-1] != v):
+                raise ValueError(f'Approved request not assigned: {v}')
         return ''.join(f'{r}: {" ".join(vs)}\n' for r,vs in output.items() if vs)
     raise ValueError('No feasible assignment respecting forbidden routes')
 
