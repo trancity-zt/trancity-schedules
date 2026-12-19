@@ -1,54 +1,55 @@
 name: Generate daily schedule
+run-name: Trancity ${{ inputs.request_id || 'manual' }}
 on:
-  schedule:
-    - cron: '2-59/5 * * * *'
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Дата YYYY-MM-DD (порожньо = завтра за Києвом)'
+        type: string
+        required: false
+        default: ''
+      orders:
+        description: 'Прийняті заявки у JSON (Cloudflare)'
+        type: string
+        required: false
+        default: '[]'
+      request_id:
+        description: 'Ідентифікатор запуску (Cloudflare)'
+        type: string
+        required: false
+        default: 'manual'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: daily-schedule
   cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - id: gate
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import os, hashlib, time
-          from datetime import datetime, timedelta
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          now = datetime.now(ZoneInfo('Europe/Kyiv'))
-          tomorrow = now.date() + timedelta(days=1)
-          path = Path('schedules') / tomorrow.strftime('%Y/%m/%d.txt')
-          offset = int.from_bytes(hashlib.sha256(('trancity-' + tomorrow.isoformat()).encode()).digest()[:8], 'big') % 120
-          minute = now.hour * 60 + now.minute
-          manual = os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch'
-          target = now.replace(hour=20, minute=0, second=0, microsecond=0) + timedelta(minutes=offset)
-          run = not path.exists() and (manual or (1200 <= minute < 1320 and minute >= 1200 + (offset // 5) * 5))
-          if run and not manual:
-              time.sleep(max(0, (target - now).total_seconds()))
-          print(f'Planned Kyiv time: {20 + offset // 60:02d}:{offset % 60:02d}; run: {run}')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-              f.write(f'run={str(run).lower()}\n')
-              f.write(f'date={tomorrow.isoformat()}\n')
-          PY
+        with:
+          ref: main
+          token: ${{ secrets.PAGES_PUSH_TOKEN }}
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.run == 'true'
         with:
           python-version: '3.12'
-      - if: steps.gate.outputs.run == 'true'
-        run: pip install -r generator/requirements.txt
-      - if: steps.gate.outputs.run == 'true'
-        run: python generator/generate.py --date '${{ steps.gate.outputs.date }}'
-      - if: steps.gate.outputs.run == 'true'
+      - run: pip install -r generator/requirements.txt
+      - name: Generate or apply accepted orders
+        env:
+          TARGET_DATE: ${{ inputs.date }}
+          APPROVED_ORDERS: ${{ inputs.orders }}
         run: |
-          git add schedules/
+          DATE=$(python -c 'import os; from datetime import date,datetime,timedelta; from zoneinfo import ZoneInfo; print(date.fromisoformat(os.environ["TARGET_DATE"]) if os.environ["TARGET_DATE"] else datetime.now(ZoneInfo("Europe/Kyiv")).date()+timedelta(days=1))')
+          python generator/dispatch.py --date "$DATE" --orders-json "$APPROVED_ORDERS"
+          echo "TARGET_DATE=$DATE" >> "$GITHUB_ENV"
+      - name: Commit and publish
+        run: |
+          python -c 'import os; from datetime import date,datetime; from zoneinfo import ZoneInfo; assert date.fromisoformat(os.environ["TARGET_DATE"]) > datetime.now(ZoneInfo("Europe/Kyiv")).date(), "Kyiv date already started"'
+          git add "schedules/${TARGET_DATE:0:4}/${TARGET_DATE:5:2}/${TARGET_DATE:8:2}.txt"
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Generate daily schedule'
-          git push
+          git commit -m "Update schedule for $TARGET_DATE"
+          git push origin HEAD:main
