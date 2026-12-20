@@ -97,6 +97,11 @@
     "peakPreference": 95,
     "routePreferences": {"4": 60, "4А": 15, "6": 15}
   },
+  "#187": {
+    "peakPreference": 95,
+    "weekendAvoidance": 90,
+    "routePreferences": {"10": 38, "7А": 37, "2": 10, "3": 10}
+  },
   "#215": {
     "routePreferences": {"1": 40, "4": 40, "6": 15}
   },
