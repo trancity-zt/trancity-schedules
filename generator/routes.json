@@ -6,11 +6,11 @@
     },
     "2": {
       "slots": 6,
-      "peakSlots": []
+      "peakSlots": [3, 6]
     },
     "3": {
       "slots": 6,
-      "peakSlots": []
+      "peakSlots": [3, 6]
     },
     "4": {
       "slots": 6,
@@ -46,11 +46,11 @@
     },
     "15": {
       "slots": 4,
-      "peakSlots": []
+      "peakSlots": [4]
     },
     "15А": {
       "slots": 4,
-      "peakSlots": []
+      "peakSlots": [4]
     },
     "21": {
       "slots": 1,
