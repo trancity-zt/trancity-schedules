@@ -8,7 +8,8 @@
   },
   "#9": {
     "routePreferences": {"2": 17, "3": 17, "5А": 16, "7А": 15, "8": 15, "10": 15},
-    "weekendRoutePreferences": {"2": 17, "3": 17, "5А": 16, "7": 15, "8": 15, "10А": 15}
+    "weekendRoutePreferences": {"2": 17, "3": 17, "5А": 16, "7": 15, "8": 15, "10А": 15},
+    "forbiddenRoutes": ["21"]
   },
   "#17": {
     "routePreferences": {"2": 45, "3": 45, "5А": 2, "7А": 1, "8": 1, "10": 1}
@@ -102,9 +103,17 @@
   "#228": {
     "routePreferences": {"8": 55, "3": 25, "2": 15, "7А": 1, "5А": 1, "10": 1}
   },
+  "#229": {
+    "routePreferences": {"4": 40, "4А": 25, "15": 12, "15А": 12, "1": 6}
+  },
+  "#231": {
+    "routePreferences": {"2": 20, "3": 20, "10": 20, "7А": 15, "4": 10, "15": 5, "15А": 5},
+    "forbiddenRoutes": ["21"]
+  },
   "#235": {
     "routePreferences": {"2": 27, "3": 27, "7А": 11, "8": 15, "10": 15},
-    "weekendRoutePreferences": {"2": 25, "3": 25, "7": 15, "8": 15, "10А": 15}
+    "weekendRoutePreferences": {"2": 25, "3": 25, "7": 15, "8": 15, "10А": 15},
+    "forbiddenRoutes": ["21"]
   },
   "#238": {
     "routePreferences": {"4": 50, "4А": 35, "6": 10}
@@ -115,13 +124,17 @@
   },
   "#258": {
     "peakPreference": 95,
-    "routePreferences": {"4А": 40, "4": 35, "15А": 20}
+    "routePreferences": {"4А": 40, "4": 30, "15А": 20, "5": 5}
+  },
+  "#280": {
+    "routePreferences": {"2": 25, "3": 25, "10": 25, "5": 20}
   },
   "#290": {
     "routePreferences": {"2": 55, "3": 35, "5А": 2, "7А": 1, "8": 1, "10": 1}
   },
   "#296": {
     "peakPreference": 95,
-    "routePreferences": {"4А": 65, "4": 30}
+    "routePreferences": {"4А": 65, "4": 30},
+    "forbiddenRoutes": ["21"]
   }
 }
