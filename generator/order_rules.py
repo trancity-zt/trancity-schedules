@@ -35,8 +35,6 @@ def parse_orders(items, fleet, routes, prefs):
             raise ValueError(f'{v} не працює')
         if r not in routes or not routes[r]['slots']:
             raise ValueError(f'Немає маршруту {r} на цю дату')
-        if r in prefs.get(v, {}).get('forbiddenRoutes', []):
-            raise ValueError(f'{v}: маршрут {r} заборонений')
         if g is not None and not 1 <= g <= routes[r]['slots']:
             raise ValueError(f'Немає графіка {r}/{g}')
         if v in result:
@@ -117,8 +115,14 @@ def apply_orders(text, requested, fleet, routes, prefs, weekend, rng, route_prob
         r, g = spec
         return pos is not None and pos[0] == r and (g is None or pos[1] == g)
     def allows(v, pos):
-        return (v in fleet and fleet[v].get('working') is True
-                and pos[0] not in prefs.get(v, {}).get('forbiddenRoutes', []))
+    return (
+        v in fleet
+        and fleet[v].get('working') is True
+        and (
+            pos[0] not in prefs.get(v, {}).get('forbiddenRoutes', [])
+            or (v in requested and matches(pos, requested[v]))
+        )
+    )
     def peak(pos):
         return not weekend and pos[1] in routes.get(pos[0], {}).get('peakSlots', [])
     def ppeak(v):
