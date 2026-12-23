@@ -115,14 +115,14 @@ def apply_orders(text, requested, fleet, routes, prefs, weekend, rng, route_prob
         r, g = spec
         return pos is not None and pos[0] == r and (g is None or pos[1] == g)
     def allows(v, pos):
-    return (
-        v in fleet
-        and fleet[v].get('working') is True
-        and (
-            pos[0] not in prefs.get(v, {}).get('forbiddenRoutes', [])
-            or (v in requested and matches(pos, requested[v]))
+        return (
+            v in fleet
+            and fleet[v].get('working') is True
+            and (
+                pos[0] not in prefs.get(v, {}).get('forbiddenRoutes', [])
+                or (v in requested and matches(pos, requested[v]))
+            )
         )
-    )
     def peak(pos):
         return not weekend and pos[1] in routes.get(pos[0], {}).get('peakSlots', [])
     def ppeak(v):
