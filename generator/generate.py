@@ -83,13 +83,13 @@ def generate(root, day, rng, overrides=None, orders=None):
     routes = all_routes[kind]
     requested = parse_orders(orders or [], fleet, routes, prefs)
     for v, (r, _) in requested.items():
-    p = prefs.get(v, {})
-    prefs[v] = {
-        **p,
-        'forbiddenRoutes': [
-            x for x in p.get('forbiddenRoutes', []) if x != r
-        ]
-    }
+        p = prefs.get(v, {})
+        prefs[v] = {
+            **p,
+            'forbiddenRoutes': [
+                x for x in p.get('forbiddenRoutes', []) if x != r
+            ]
+        }
     exact = {(r, i): v for v, (r, i) in requested.items() if i is not None}
     slots = []
     for r, cfg in routes.items():
